@@ -1,0 +1,81 @@
+# ==============================================================
+#  WBroadcast - Archivo de idioma en español
+# ==============================================================
+#
+#  COLORES Y FORMATO (códigos &):
+#    &0 negro       &1 azul oscuro   &2 verde oscuro  &3 aguamarina oscuro
+#    &4 rojo oscuro &5 morado        &6 dorado        &7 gris
+#    &8 gris oscuro &9 azul          &a verde         &b aguamarina
+#    &c rojo        &d rosa          &e amarillo      &f blanco
+#    &l negrita     &o cursiva       &n subrayado     &m tachado
+#    &k ofuscado    &r reiniciar
+#    &#RRGGBB  cualquier color hex, p. ej. &#FF8800
+#
+#  DEGRADADOS:
+#    {#FF0000>}Tu texto{#0000FF<}                  dos colores
+#    {#FF0000>}Tu{#00FF00<>} texto{#0000FF<}       más colores (añade paradas {#RRGGBB<>})
+#    El formato como &l o &o funciona dentro del degradado; los códigos de color se ignoran.
+#
+#  MARCADORES en los anuncios:
+#    {prefix}  el prefijo de abajo
+#    {player}  nombre del jugador que lee el mensaje
+#    {world}   mundo en el que está el jugador
+#    {online}  jugadores conectados
+#    {active}  jugadores conectados que no están AFK
+#    {afk}     jugadores conectados que están AFK
+#    {max}     máximo de jugadores
+#
+#  PLACEHOLDERAPI:
+#    Cualquier marcador de PlaceholderAPI funciona en anuncios y mensajes,
+#    p. ej. %player_displayname%, %vault_prefix%, %server_tps_1%, %statistic_deaths%
+#    (instala primero la expansión: /papi ecloud download <nombre>)
+#
+#    WBroadcast también ofrece sus propios marcadores para otros plugins:
+#    %wbroadcast_next%  %wbroadcast_next_formatted%  %wbroadcast_last%
+#    %wbroadcast_count%  %wbroadcast_running%  %wbroadcast_language%
+#    %wbroadcast_active%  %wbroadcast_afk%  %wbroadcast_min_players%  %wbroadcast_is_afk%
+#
+#  Uso: en config.yml pon "language: es" y ejecuta /wbroadcast reload.
+#  Cualquier mensaje que falte se mostrará en inglés.
+# ==============================================================
+#  Los anuncios están en broadcasts.yml (con traducciones opcionales).
+# ==============================================================
+
+prefix: "&8[{#FFAA00>}&lServidor{#FF5555<}&8] &7"
+
+
+messages:
+  no-permission: "{prefix}&cNo tienes permiso para usar este comando."
+  unknown-command: "{prefix}&cSubcomando desconocido. Escribe &e/{label} help &cpara ver la ayuda."
+  reloaded: "{prefix}&aConfiguración recargada. &7Idioma: &f{language}&7, anuncios: &f{count} &8(&f{auto} &7auto&8)&7."
+  list-header: "{prefix}&fAnuncios &7({count} - &a{auto} auto&7, &e{manual} manuales&7)&f:"
+  list-entry: "&8 » &e{id} &8[{mode}&8] &7- {lines} línea(s) &8| &7{permission}"
+  mode-auto: "&aauto"
+  mode-manual: "&emanual"
+  list-empty: "{prefix}&cNo hay anuncios configurados."
+  send-usage: "{prefix}&7Uso: &e/{label} send <id>"
+  not-found: "{prefix}&cEl anuncio &e{id} &cno existe. Usa &e/wbroadcast list&c."
+  no-permission-broadcast: "{prefix}&cNo tienes permiso para enviar &e{id}&c. &7(&f{permission}&7)"
+  no-auto: "{prefix}&cNo hay anuncios automáticos (mode: auto) en broadcasts.yml."
+  sent: "{prefix}&aEl anuncio &e{id} &ase ha enviado."
+  sent-next: "{prefix}&aSe ha enviado el siguiente anuncio."
+  state-running: "&aactivo"
+  state-stopped: "&cdetenido"
+  status:
+    - "&8&m                                        "
+    - "&6&lWBroadcast &7- estado"
+    - "&7Estado: {state} &8| &7Idioma: &f{language}"
+    - "&7Anuncios: &f{count} &8(&a{auto} auto&8, &e{manual} manuales&8) &8| &7Último: &f{last}"
+    - "&7Siguiente en: &f{next}s"
+    - "&7Jugadores: &f{online} &8(&a{active} activos&8, &e{afk} AFK&8)"
+    - "&7Contados: &f{counted} &8/ &7necesarios: &f{min}"
+    - "&8&m                                        "
+  help:
+    - "&8&m                                        "
+    - "&6&lWBroadcast &7- comandos"
+    - "&e/{label} reload &8- &7recarga la configuración y el idioma"
+    - "&e/{label} list &8- &7lista de todos los anuncios"
+    - "&e/{label} send <id> &8- &7envía un anuncio ahora"
+    - "&e/{label} next &8- &7envía el siguiente anuncio ahora"
+    - "&e/{label} status &8- &7jugadores, AFK y próximo anuncio"
+    - "&8&m                                        "

@@ -1,0 +1,98 @@
+# ==============================================================
+#  WBroadcast - Broadcasts
+# ==============================================================
+#
+#  Every broadcast has its own ID (used by /wbroadcast send <id>).
+#
+#  OPTIONS
+#    mode:        auto    = part of the automatic rotation (and can be sent by command)
+#                 manual  = never sent automatically, only with /wbroadcast send <id>
+#    permission:  permission needed to send it with /wbroadcast send <id>
+#                 (optional - default is  wbroadcast.send.<id>)
+#                 Players with wbroadcast.send.* or wbroadcast.admin can send all.
+#    lines:       the text, one or more lines
+#    translations (optional):
+#                 different lines per language (code from config.yml "language").
+#                 If the active language has no translation, "lines" is used.
+#
+#  COLOURS:      &a &l ...   hex &#FF8800
+#  GRADIENTS:    {#FF0000>}text{#0000FF<}    more colours: {#FF0000>}te{#00FF00<>}xt{#0000FF<}
+#  PLACEHOLDERS: {prefix} {player} {world} {online} {active} {afk} {max}
+#                + any PlaceholderAPI placeholder, e.g. %player_displayname%
+#                ({prefix} comes from the active language file)
+#
+#  The order below is the order of the automatic rotation
+#  (unless random: true in config.yml).
+#  Apply changes with /wbroadcast reload
+# ==============================================================
+
+broadcasts:
+
+  # ---------------------------------------------------------- AUTOMATIC
+  welcome:
+    mode: auto
+    lines:
+      - "{prefix}{#55FFFF>}&lWelcome to the server, {player}!{#5555FF<}"
+      - "{prefix}&7There are &a{online}&7/&a{max} &7players online &8(&a{active} &7active&8)&7."
+    translations:
+      sk:
+        - "{prefix}{#55FFFF>}&lVitaj na serveri, {player}!{#5555FF<}"
+        - "{prefix}&7Práve hrá &a{online}&7/&a{max} &7hráčov &8(&a{active} &7aktívnych&8)&7."
+      cs:
+        - "{prefix}{#55FFFF>}&lVítej na serveru, {player}!{#5555FF<}"
+        - "{prefix}&7Právě hraje &a{online}&7/&a{max} &7hráčů &8(&a{active} &7aktivních&8)&7."
+      es:
+        - "{prefix}{#55FFFF>}&l¡Bienvenido al servidor, {player}!{#5555FF<}"
+        - "{prefix}&7Hay &a{online}&7/&a{max} &7jugadores conectados &8(&a{active} &7activos&8)&7."
+      hu:
+        - "{prefix}{#55FFFF>}&lÜdvözlünk a szerveren, {player}!{#5555FF<}"
+        - "{prefix}&7Jelenleg &a{online}&7/&a{max} &7játékos van online &8(&a{active} &7aktív&8)&7."
+
+  discord:
+    mode: auto
+    lines:
+      - "{prefix}&fJoin our community on &9&lDiscord&f!"
+      - "{prefix}&7Link: &bdiscord.gg/yourserver"
+
+  rules:
+    mode: auto
+    lines:
+      - "{prefix}&fPlease respect the rules and other players."
+      - "{prefix}&7Type &e/rules &7to read them."
+
+  vote:
+    mode: auto
+    lines:
+      - "{prefix}&#FFAA00Vote for the server &fand get rewards every day! &7(&e/vote&7)"
+
+  store:
+    mode: auto
+    lines:
+      - "{prefix}&fSupport the server at {#FF5555>}store{#FFFF55<>}.your{#55FF55<>}server{#5555FF<>}.com{#FF55FF<}&f. Thank you!"
+
+  # ---------------------------------------------------------- MANUAL (command only)
+  server:
+    mode: manual
+    permission: wbroadcast.send.server
+    lines:
+      - "{prefix}&fServer TPS: &a%server_tps_1% &8| &fYour ping: &a%player_ping%ms"
+
+  restart:
+    mode: manual
+    permission: wbroadcast.send.restart
+    lines:
+      - "{prefix}{#FF5555>}&lServer restart{#FFAA00<} &fin &c5 minutes&f!"
+      - "{prefix}&7Please finish what you are doing and find a safe place."
+
+  event:
+    mode: manual
+    permission: wbroadcast.send.event
+    lines:
+      - "{prefix}{#FF55FF>}&lEVENT{#55FFFF<} &fis starting now! Type &e/warp event &fto join."
+
+  maintenance:
+    mode: manual
+    permission: wbroadcast.send.maintenance
+    lines:
+      - "{prefix}&cThe server will go into &lmaintenance &csoon."
+      - "{prefix}&7Follow our Discord for updates: &bdiscord.gg/yourserver"

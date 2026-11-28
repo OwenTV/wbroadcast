@@ -1,0 +1,85 @@
+# ==============================================================
+#  WBroadcast - English language file
+# ==============================================================
+#
+#  COLOURS & FORMATTING (use & codes):
+#    &0 black       &1 dark blue    &2 dark green   &3 dark aqua
+#    &4 dark red    &5 dark purple  &6 gold         &7 gray
+#    &8 dark gray   &9 blue         &a green        &b aqua
+#    &c red         &d light purple &e yellow       &f white
+#    &l bold        &o italic       &n underline    &m strikethrough
+#    &k obfuscated  &r reset
+#    &#RRGGBB  any hex colour, e.g. &#FF8800
+#
+#  GRADIENTS:
+#    {#FF0000>}Your text{#0000FF<}                  two colours
+#    {#FF0000>}Your{#00FF00<>} text{#0000FF<}       more colours (add {#RRGGBB<>} stops)
+#    Formatting like &l or &o works inside a gradient; colour codes there are ignored.
+#
+#  PLACEHOLDERS in broadcasts and messages:
+#    {prefix}  the prefix below
+#    {player}  name of the player reading the message
+#    {world}   world the player is in
+#    {online}  players online
+#    {active}  players online that are not AFK
+#    {afk}     players online that are AFK
+#    {max}     max players
+#
+#  PLACEHOLDERAPI:
+#    Any PlaceholderAPI placeholder works in broadcasts and messages,
+#    e.g. %player_displayname%, %vault_prefix%, %server_tps_1%, %statistic_deaths%
+#    (install the expansion first: /papi ecloud download <name>)
+#
+#    WBroadcast also provides its own placeholders for other plugins:
+#    %wbroadcast_next%  %wbroadcast_next_formatted%  %wbroadcast_last%
+#    %wbroadcast_count%  %wbroadcast_running%  %wbroadcast_language%
+#    %wbroadcast_active%  %wbroadcast_afk%  %wbroadcast_min_players%  %wbroadcast_is_afk%
+#
+#  To translate: copy this file (e.g. to de.yml), translate the texts,
+#  set "language: de" in config.yml and run /wbroadcast reload.
+#  Any message key you leave out falls back to English.
+# ==============================================================
+#  Broadcasts themselves are in broadcasts.yml (with optional translations).
+# ==============================================================
+
+prefix: "&8[{#FFAA00>}&lServer{#FF5555<}&8] &7"
+
+# --------------------------------------------------------------
+#  PLUGIN MESSAGES
+#  Command feedback. {label} = the command alias that was used.
+# --------------------------------------------------------------
+messages:
+  no-permission: "{prefix}&cYou don't have permission to use this command."
+  unknown-command: "{prefix}&cUnknown subcommand. Type &e/{label} help &cfor help."
+  reloaded: "{prefix}&aConfiguration reloaded. &7Language: &f{language}&7, broadcasts: &f{count} &8(&f{auto} &7auto&8)&7."
+  list-header: "{prefix}&fBroadcasts &7({count} - &a{auto} auto&7, &e{manual} manual&7)&f:"
+  list-entry: "&8 » &e{id} &8[{mode}&8] &7- {lines} line(s) &8| &7{permission}"
+  mode-auto: "&aauto"
+  mode-manual: "&emanual"
+  list-empty: "{prefix}&cNo broadcasts are configured."
+  send-usage: "{prefix}&7Usage: &e/{label} send <id>"
+  not-found: "{prefix}&cBroadcast &e{id} &cdoes not exist. Use &e/wbroadcast list&c."
+  no-permission-broadcast: "{prefix}&cYou are not allowed to send &e{id}&c. &7(&f{permission}&7)"
+  no-auto: "{prefix}&cThere are no automatic broadcasts (mode: auto) in broadcasts.yml."
+  sent: "{prefix}&aBroadcast &e{id} &ahas been sent."
+  sent-next: "{prefix}&aThe next broadcast has been sent."
+  state-running: "&arunning"
+  state-stopped: "&cstopped"
+  status:
+    - "&8&m                                        "
+    - "&6&lWBroadcast &7- status"
+    - "&7State: {state} &8| &7Language: &f{language}"
+    - "&7Broadcasts: &f{count} &8(&a{auto} auto&8, &e{manual} manual&8) &8| &7Last: &f{last}"
+    - "&7Next in: &f{next}s"
+    - "&7Players: &f{online} &8(&a{active} active&8, &e{afk} AFK&8)"
+    - "&7Counted: &f{counted} &8/ &7required: &f{min}"
+    - "&8&m                                        "
+  help:
+    - "&8&m                                        "
+    - "&6&lWBroadcast &7- commands"
+    - "&e/{label} reload &8- &7reload config and language"
+    - "&e/{label} list &8- &7list all broadcasts"
+    - "&e/{label} send <id> &8- &7send a broadcast now"
+    - "&e/{label} next &8- &7send the next broadcast now"
+    - "&e/{label} status &8- &7players, AFK and next broadcast"
+    - "&8&m                                        "

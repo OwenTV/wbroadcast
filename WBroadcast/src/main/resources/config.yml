@@ -1,0 +1,92 @@
+# ==============================================================
+#  WBroadcast - Configuration
+#  Automatic announcements for every player in every world.
+# ==============================================================
+#
+#  config.yml          settings (this file)
+#  broadcasts.yml      the broadcasts - automatic or command-only
+#  lang/<language>.yml prefix + plugin messages
+#
+#  Apply changes with:  /wbroadcast reload
+#
+#  PERMISSIONS
+#    wbroadcast.admin       everything below
+#    wbroadcast.reload      /wbroadcast reload
+#    wbroadcast.list        /wbroadcast list
+#    wbroadcast.next        /wbroadcast next
+#    wbroadcast.status      /wbroadcast status
+#    wbroadcast.send.*      /wbroadcast send <id> for every broadcast
+#    wbroadcast.send.<id>   /wbroadcast send <id> for one broadcast
+#                           (or the custom "permission:" set in broadcasts.yml)
+# ==============================================================
+
+# Language file to use (without .yml).
+# Bundled: en (English), sk (Slovenčina), cs (Čeština), es (Español), hu (Magyar)
+# Own translation: copy lang/en.yml to e.g. lang/de.yml, translate it,
+# then set   language: de   and run /wbroadcast reload.
+language: en
+
+# Turn automatic broadcasts (mode: auto) on/off.
+# (/wbroadcast send and /wbroadcast next keep working either way.)
+enabled: true
+
+# Time between broadcasts, in seconds.
+interval: 300
+
+# Delay before the first broadcast after the server starts, in seconds.
+start-delay: 60
+
+# true  = broadcasts are picked randomly (never the same one twice in a row)
+# false = broadcasts are sent in the order they appear in broadcasts.yml
+# (only broadcasts with "mode: auto" take part in the rotation)
+random: false
+
+# --------------------------------------------------------------
+#  PLAYER REQUIREMENTS & AFK
+# --------------------------------------------------------------
+players:
+  # Automatic broadcasts run only when at least this many players are online.
+  # 0 = always broadcast (even with nobody online - console only).
+  min-players: 1
+
+  # Should AFK players count towards min-players?
+  # true  = every online player counts
+  # false = only active (non-AFK) players count
+  count-afk: false
+
+  # Should AFK players still receive broadcasts?
+  send-to-afk: true
+
+  # A player is AFK after this many seconds without any activity.
+  # 0 = disable the built-in check (use only the placeholder below).
+  afk-after: 300
+
+  # Optional: detect AFK through PlaceholderAPI (e.g. from EssentialsX or CMI).
+  # The player is AFK when the placeholder returns one of afk-values.
+  # Examples: "%essentials_afk%"   "%cmi_user_afk%"
+  afk-placeholder: ""
+  afk-values:
+    - "yes"
+    - "true"
+
+# Also print every broadcast to the server console.
+log-to-console: true
+
+# Add an empty line before and after every broadcast.
+empty-lines: true
+
+# Sound played to players when a broadcast is sent.
+# Leave name empty ("") to disable.
+# Examples: minecraft:block.note_block.pling
+#           minecraft:entity.experience_orb.pickup
+#           minecraft:block.amethyst_block.chime
+sound:
+  name: "minecraft:block.note_block.pling"
+  volume: 1.0
+  pitch: 1.0
+
+# Worlds where players will NOT receive broadcasts.
+# Leave empty to broadcast to every world.
+disabled-worlds: []
+#  - world_nether
+#  - world_the_end

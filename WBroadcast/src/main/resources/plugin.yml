@@ -1,0 +1,39 @@
+name: WBroadcast
+version: '${project.version}'
+main: sk.wbroadcast.WBroadcast
+api-version: '26.2'
+description: Automatic server-wide announcements across all worlds, fully configurable and translatable.
+author: owen
+depend: [PlaceholderAPI]
+
+commands:
+  wbroadcast:
+    description: Manage WBroadcast announcements
+    usage: /<command> [help|reload|list|send <id>|next|status]
+    aliases: [wbc]
+
+permissions:
+  wbroadcast.admin:
+    description: Full access to every WBroadcast command and every broadcast
+    default: op
+    children:
+      wbroadcast.reload: true
+      wbroadcast.list: true
+      wbroadcast.next: true
+      wbroadcast.status: true
+      wbroadcast.send.*: true
+  wbroadcast.reload:
+    description: /wbroadcast reload
+    default: op
+  wbroadcast.list:
+    description: /wbroadcast list
+    default: op
+  wbroadcast.next:
+    description: /wbroadcast next - send the next automatic broadcast now
+    default: op
+  wbroadcast.status:
+    description: /wbroadcast status
+    default: op
+  wbroadcast.send.*:
+    description: /wbroadcast send <id> for every broadcast
+    default: op
