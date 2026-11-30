@@ -1,0 +1,9 @@
+{
+  "id": "wbroadcast",
+  "name": "WBroadcast",
+  "version": "${project.version}",
+  "description": "Network-wide announcements on every server, fully configurable and translatable.",
+  "authors": ["owen"],
+  "dependencies": [],
+  "main": "sk.wbroadcast.velocity.WBroadcastVelocity"
+}

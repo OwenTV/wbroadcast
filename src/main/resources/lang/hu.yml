@@ -1,0 +1,90 @@
+# ==============================================================
+#  WBroadcast - Magyar nyelvi fájl
+# ==============================================================
+#
+#  SZÍNEK ÉS FORMÁZÁS (& kódok):
+#    &0 fekete       &1 sötétkék     &2 sötétzöld    &3 sötét türkiz
+#    &4 sötétvörös   &5 lila         &6 arany        &7 szürke
+#    &8 sötétszürke  &9 kék          &a zöld         &b türkiz
+#    &c piros        &d rózsaszín    &e sárga        &f fehér
+#    &l félkövér     &o dőlt         &n aláhúzott    &m áthúzott
+#    &k kavart       &r visszaállítás
+#    &#RRGGBB  bármilyen hex szín, pl. &#FF8800
+#
+#  SZÍNÁTMENETEK (GRADIENS):
+#    {#FF0000>}Szöveged{#0000FF<}                   két szín
+#    {#FF0000>}Szö{#00FF00<>}veged{#0000FF<}        több szín (adj hozzá {#RRGGBB<>} pontokat)
+#    A &l vagy &o formázás működik az átmeneten belül, a színkódokat figyelmen kívül hagyja.
+#
+#  HELYŐRZŐK a közleményekben:
+#    {prefix}  az alábbi előtag
+#    {player}  az üzenetet olvasó játékos neve
+#    {world}   a világ, amelyben a játékos van
+#    {online}  online játékosok száma
+#    {active}  online játékosok, akik nem AFK
+#    {afk}     online játékosok, akik AFK
+#    {max}     maximális játékosszám
+#
+#  PLACEHOLDERAPI:
+#    Bármely PlaceholderAPI helyőrző működik a közleményekben és üzenetekben,
+#    pl. %player_displayname%, %vault_prefix%, %server_tps_1%, %statistic_deaths%
+#    (előbb töltsd le a bővítményt: /papi ecloud download <név>)
+#
+#    A WBroadcast saját helyőrzőket is biztosít más pluginok számára:
+#    %wbroadcast_next%  %wbroadcast_next_formatted%  %wbroadcast_last%
+#    %wbroadcast_count%  %wbroadcast_running%  %wbroadcast_language%
+#    %wbroadcast_active%  %wbroadcast_afk%  %wbroadcast_min_players%  %wbroadcast_is_afk%
+#
+#  Használat: a config.yml-ben állítsd be: "language: hu", majd /wbroadcast reload.
+#  A hiányzó üzenetek angolul jelennek meg.
+# ==============================================================
+#  A közlemények a broadcasts.yml-ben vannak (opcionális fordításokkal).
+# ==============================================================
+
+prefix: "&8[{#FFAA00>}&lSzerver{#FF5555<}&8] &7"
+
+
+messages:
+  no-permission: "{prefix}&cNincs jogosultságod ehhez a parancshoz."
+  unknown-command: "{prefix}&cIsmeretlen alparancs. Írd be: &e/{label} help &ca súgóért."
+  reloaded: "{prefix}&aKonfiguráció újratöltve. &7Nyelv: &f{language}&7, közlemények: &f{count} &8(&f{auto} &7auto&8)&7."
+  list-header: "{prefix}&fKözlemények &7({count} - &a{auto} auto&7, &e{manual} kézi&7)&f:"
+  list-entry: "&8 » &e{id} &8[{mode}&8] &7- {lines} sor &8| &7{permission}"
+  mode-auto: "&aauto"
+  mode-manual: "&ekézi"
+  list-empty: "{prefix}&cNincsenek beállított közlemények."
+  send-usage: "{prefix}&7Használat: &e/{label} send <id>"
+  not-found: "{prefix}&cA(z) &e{id} &cközlemény nem létezik. Használd: &e/wbroadcast list&c."
+  no-permission-broadcast: "{prefix}&cNincs jogosultságod elküldeni: &e{id}&c. &7(&f{permission}&7)"
+  no-auto: "{prefix}&cA broadcasts.yml-ben nincsenek automatikus közlemények (mode: auto)."
+  sent: "{prefix}&aA(z) &e{id} &aközlemény elküldve."
+  sent-next: "{prefix}&aA következő közlemény elküldve."
+  state-running: "&afut"
+  state-stopped: "&cleállítva"
+  status:
+    - "&8&m                                        "
+    - "&6&lWBroadcast &7- állapot"
+    - "&7Állapot: {state} &8| &7Nyelv: &f{language}"
+    - "&7Közlemények: &f{count} &8(&a{auto} auto&8, &e{manual} kézi&8) &8| &7Utolsó: &f{last}"
+    - "&7Következő: &f{next}mp múlva"
+    - "&7Játékosok: &f{online} &8(&a{active} aktív&8, &e{afk} AFK&8)"
+    - "&7Beszámított: &f{counted} &8/ &7szükséges: &f{min}"
+    - "&8&m                                        "
+  status-proxy:
+    - "&8&m                                        "
+    - "&6&lWBroadcast &7- hálózat állapota"
+    - "&7Állapot: {state} &8| &7Nyelv: &f{language}"
+    - "&7Közlemények: &f{count} &8(&a{auto} auto&8, &e{manual} kézi&8) &8| &7Utolsó: &f{last}"
+    - "&7Következő: &f{next}mp múlva"
+    - "&7Játékosok a hálózaton: &f{online} &8| &7Szerverek: &f{servers}"
+    - "&7Szükséges játékosok: &f{min}"
+    - "&8&m                                        "
+  help:
+    - "&8&m                                        "
+    - "&6&lWBroadcast &7- parancsok"
+    - "&e/{label} reload &8- &7config és nyelv újratöltése"
+    - "&e/{label} list &8- &7összes közlemény listája"
+    - "&e/{label} send <id> &8- &7közlemény azonnali küldése"
+    - "&e/{label} next &8- &7a következő közlemény azonnali küldése"
+    - "&e/{label} status &8- &7játékosok, AFK és következő közlemény"
+    - "&8&m                                        "

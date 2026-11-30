@@ -1,0 +1,89 @@
+# ==============================================================
+#  WBroadcast - Slovenský jazykový súbor
+# ==============================================================
+#
+#  FARBY A FORMÁT (& kódy):
+#    &0 čierna       &1 tmavomodrá   &2 tmavozelená  &3 tmavotyrkysová
+#    &4 tmavočervená &5 fialová      &6 zlatá        &7 sivá
+#    &8 tmavosivá    &9 modrá        &a zelená       &b tyrkysová
+#    &c červená      &d ružová       &e žltá         &f biela
+#    &l tučné        &o kurzíva      &n podčiarknuté &m prečiarknuté
+#    &k skrámblované &r reset
+#    &#RRGGBB  ľubovoľná hex farba, napr. &#FF8800
+#
+#  GRADIENTY:
+#    {#FF0000>}Tvoj text{#0000FF<}                  dve farby
+#    {#FF0000>}Tvoj{#00FF00<>} text{#0000FF<}       viac farieb (pridaj zastávky {#RRGGBB<>})
+#    Formát ako &l alebo &o v gradiente funguje, farebné kódy v ňom sa ignorujú.
+#
+#  PLACEHOLDERY v oznámeniach:
+#    {prefix}  prefix nižšie
+#    {player}  meno hráča, ktorý správu číta
+#    {world}   svet, v ktorom hráč je
+#    {online}  počet hráčov online
+#    {active}  hráči online, ktorí nie sú AFK
+#    {afk}     hráči online, ktorí sú AFK
+#    {max}     maximum hráčov
+#
+#  PLACEHOLDERAPI:
+#    Funguje každý PlaceholderAPI placeholder v oznámeniach aj správach,
+#    napr. %player_displayname%, %vault_prefix%, %server_tps_1%, %statistic_deaths%
+#    (najprv stiahni expansion: /papi ecloud download <názov>)
+#
+#    WBroadcast poskytuje aj vlastné placeholdery pre iné pluginy:
+#    %wbroadcast_next%  %wbroadcast_next_formatted%  %wbroadcast_last%
+#    %wbroadcast_count%  %wbroadcast_running%  %wbroadcast_language%
+#    %wbroadcast_active%  %wbroadcast_afk%  %wbroadcast_min_players%  %wbroadcast_is_afk%
+#
+#  Použitie: v config.yml nastav "language: sk" a daj /wbroadcast reload.
+# ==============================================================
+#  Samotné oznámenia sú v broadcasts.yml (s voliteľnými prekladmi).
+# ==============================================================
+
+prefix: "&8[{#FFAA00>}&lServer{#FF5555<}&8] &7"
+
+
+messages:
+  no-permission: "{prefix}&cNa tento príkaz nemáš oprávnenie."
+  unknown-command: "{prefix}&cNeznámy príkaz. Napíš &e/{label} help &cpre pomoc."
+  reloaded: "{prefix}&aKonfigurácia znovu načítaná. &7Jazyk: &f{language}&7, oznámení: &f{count} &8(&f{auto} &7auto&8)&7."
+  list-header: "{prefix}&fOznámenia &7({count} - &a{auto} auto&7, &e{manual} manuálnych&7)&f:"
+  list-entry: "&8 » &e{id} &8[{mode}&8] &7- {lines} riadok/riadkov &8| &7{permission}"
+  mode-auto: "&aauto"
+  mode-manual: "&emanuálne"
+  list-empty: "{prefix}&cNie sú nastavené žiadne oznámenia."
+  send-usage: "{prefix}&7Použitie: &e/{label} send <id>"
+  not-found: "{prefix}&cOznámenie &e{id} &cneexistuje. Použi &e/wbroadcast list&c."
+  no-permission-broadcast: "{prefix}&cNemáš oprávnenie poslať &e{id}&c. &7(&f{permission}&7)"
+  no-auto: "{prefix}&cV broadcasts.yml nie sú žiadne automatické oznámenia (mode: auto)."
+  sent: "{prefix}&aOznámenie &e{id} &abolo odoslané."
+  sent-next: "{prefix}&aĎalšie oznámenie bolo odoslané."
+  state-running: "&abeží"
+  state-stopped: "&czastavené"
+  status:
+    - "&8&m                                        "
+    - "&6&lWBroadcast &7- stav"
+    - "&7Stav: {state} &8| &7Jazyk: &f{language}"
+    - "&7Oznámení: &f{count} &8(&a{auto} auto&8, &e{manual} manuálnych&8) &8| &7Posledné: &f{last}"
+    - "&7Ďalšie o: &f{next}s"
+    - "&7Hráči: &f{online} &8(&a{active} aktívnych&8, &e{afk} AFK&8)"
+    - "&7Započítaných: &f{counted} &8/ &7potrebných: &f{min}"
+    - "&8&m                                        "
+  status-proxy:
+    - "&8&m                                        "
+    - "&6&lWBroadcast &7- stav siete"
+    - "&7Stav: {state} &8| &7Jazyk: &f{language}"
+    - "&7Oznámení: &f{count} &8(&a{auto} auto&8, &e{manual} manuálnych&8) &8| &7Posledné: &f{last}"
+    - "&7Ďalšie o: &f{next}s"
+    - "&7Hráči v sieti: &f{online} &8| &7Servery: &f{servers}"
+    - "&7Potrebných hráčov: &f{min}"
+    - "&8&m                                        "
+  help:
+    - "&8&m                                        "
+    - "&6&lWBroadcast &7- príkazy"
+    - "&e/{label} reload &8- &7znovu načíta config a jazyk"
+    - "&e/{label} list &8- &7zoznam všetkých oznámení"
+    - "&e/{label} send <id> &8- &7okamžite pošle oznámenie"
+    - "&e/{label} next &8- &7okamžite pošle ďalšie oznámenie"
+    - "&e/{label} status &8- &7hráči, AFK a ďalšie oznámenie"
+    - "&8&m                                        "

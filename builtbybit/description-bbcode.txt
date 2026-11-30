@@ -1,0 +1,192 @@
+=====================================================================
+ TITLE (max ~50 chars)
+=====================================================================
+WBroadcast | Network Announcements, Paper & Velocity
+
+=====================================================================
+ TAG LINE / SHORT DESCRIPTION
+=====================================================================
+Auto & command broadcasts for one server or your whole Velocity network. Gradients, PlaceholderAPI, AFK and 5 languages.
+
+=====================================================================
+ SUGGESTED TAGS
+=====================================================================
+broadcast, announcer, auto messages, announcements, velocity, network, proxy, gradient, placeholderapi, multilanguage
+
+=====================================================================
+ DESCRIPTION (BBCode - paste into the BuiltByBit editor in BBCode mode)
+=====================================================================
+[CENTER][SIZE=7][B][COLOR=#FFAA00]W[/COLOR][COLOR=#FF8833]Broad[/COLOR][COLOR=#FF5555]cast[/COLOR][/B][/SIZE]
+[SIZE=4][I]Clean, powerful and fully configurable server-wide announcements.[/I][/SIZE]
+
+[B]Paper 26.2+[/B] • [B]Velocity 4.3+[/B] • [B]PlaceholderAPI[/B] • [B]5 languages[/B] • [B]Gradients & HEX[/B][/CENTER]
+
+[SIZE=5][B]📢 What is WBroadcast?[/B][/SIZE]
+WBroadcast sends announcements to [B]every player in every world[/B] of your server. Some messages run automatically in a rotation, others are sent only by staff with a command, each with its own permission. Everything is edited in simple, well-commented YAML files. No coding, no restart: just [B]/wbc reload[/B].
+
+[SIZE=5][B]🌐 NEW: Velocity network support[/B][/SIZE]
+The [B]same jar[/B] runs on Paper [I]and[/I] on Velocity. Put it on your proxy and every player on [B]every server of your network[/B] gets the broadcasts, with nothing to install on the backend servers.
+[LIST]
+[*]Send a broadcast to [B]all servers[/B], [B]only some servers[/B] ([FONT=Courier New]servers:[/FONT]) or [B]all except some[/B] ([FONT=Courier New]exclude-servers:[/FONT])
+[*]Network placeholders: [FONT=Courier New]{server} {server_online} {online}[/FONT]
+[*]Same commands, permissions, languages and formatting as on Paper
+[/LIST]
+
+[SIZE=5][B]✨ Features[/B][/SIZE]
+[LIST]
+[*][B]Automatic rotation[/B]: in order or random (never the same one twice in a row)
+[*][B]Command-only broadcasts[/B]: perfect for restarts, events and maintenance
+[*][B]Per-broadcast permissions[/B]: let moderators send only what they should
+[*][B]Minimum players[/B]: broadcasts start only when enough players are online
+[*][B]AFK-aware[/B]: choose whether AFK players count towards the minimum and whether they receive broadcasts (built-in idle detection or any PAPI placeholder, e.g. EssentialsX / CMI)
+[*][B]Gradients[/B]: [FONT=Courier New]{#FF0000>}Text{#0000FF<}[/FONT] with unlimited colour stops
+[*][B]& colour codes and HEX[/B]: [FONT=Courier New]&a &l &#FF8800[/FONT]
+[*][B]Multi-line messages[/B], optional empty lines around them
+[*][B]Sound[/B] on every broadcast (any Minecraft sound, volume & pitch)
+[*][B]Disable worlds[/B] where broadcasts should not appear
+[*][B]PlaceholderAPI support[/B]: use any placeholder in broadcasts and messages
+[*][B]Own placeholders[/B] for scoreboards, TAB, holograms...
+[*][B]5 languages included[/B]: English, Slovak, Czech, Spanish, Hungarian, plus easy custom translations
+[*][B]Per-broadcast translations[/B]: one broadcast, different text per language
+[*][B]Lightweight[/B], no database, uses Paper's region schedulers
+[/LIST]
+
+[SIZE=5][B]🎨 Formatting[/B][/SIZE]
+[CODE]
+&a &b &c ... &f        colours
+&l &o &n &m &k &r      bold, italic, underline, strikethrough, obfuscated, reset
+&#FF8800               any HEX colour
+{#FF0000>}Text{#0000FF<}                    gradient (2 colours)
+{#FF0000>}Te{#00FF00<>}xt{#0000FF<}         gradient (more colours)
+[/CODE]
+
+[SIZE=5][B]🔖 Placeholders[/B][/SIZE]
+[B]Built-in:[/B] [FONT=Courier New]{prefix} {player} {world} {online} {active} {afk} {max}[/FONT]
+[B]PlaceholderAPI:[/B] any placeholder, e.g. [FONT=Courier New]%player_displayname% %vault_prefix% %server_tps_1%[/FONT]
+
+[B]Provided by WBroadcast:[/B]
+[CODE]
+%wbroadcast_next%             seconds until the next broadcast
+%wbroadcast_next_formatted%   countdown as mm:ss
+%wbroadcast_last%             ID of the last broadcast
+%wbroadcast_count%            number of loaded broadcasts
+%wbroadcast_running%          true / false
+%wbroadcast_language%         active language
+%wbroadcast_active%           players online and not AFK
+%wbroadcast_afk%              players online and AFK
+%wbroadcast_min_players%      configured minimum players
+%wbroadcast_is_afk%           is the viewing player AFK
+[/CODE]
+
+[SIZE=5][B]⌨️ Commands[/B][/SIZE]
+[I]Alias: /wbc[/I]
+[CODE]
+/wbroadcast help          show help
+/wbroadcast reload        reload config, broadcasts and language
+/wbroadcast list          list all broadcasts (mode + permission)
+/wbroadcast send <id>     send a broadcast right now
+/wbroadcast next          send the next automatic broadcast now
+/wbroadcast status        state, players, AFK, countdown
+[/CODE]
+
+[SIZE=5][B]🔐 Permissions[/B][/SIZE]
+[CODE]
+wbroadcast.admin        everything (default: OP)
+wbroadcast.reload       /wbc reload
+wbroadcast.list         /wbc list
+wbroadcast.next         /wbc next
+wbroadcast.status       /wbc status
+wbroadcast.send.*       send any broadcast
+wbroadcast.send.<id>    send one specific broadcast (or a custom permission)
+[/CODE]
+Tab completion only shows what the player is allowed to use.
+
+[SIZE=5][B]📄 broadcasts.yml example[/B][/SIZE]
+[CODE=yaml]
+broadcasts:
+  welcome:
+    mode: auto
+    lines:
+      - "{prefix}{#55FFFF>}&lWelcome to the server, {player}!{#5555FF<}"
+      - "{prefix}&7There are &a{online}&7/&a{max} &7players online."
+    translations:
+      sk:
+        - "{prefix}{#55FFFF>}&lVitaj na serveri, {player}!{#5555FF<}"
+
+  restart:
+    mode: manual
+    permission: wbroadcast.send.restart
+    lines:
+      - "{prefix}{#FF5555>}&lServer restart{#FFAA00<} &fin &c5 minutes&f!"
+[/CODE]
+
+[SIZE=5][B]⚙️ config.yml highlights[/B][/SIZE]
+[CODE=yaml]
+language: en          # en, sk, cs, es, hu or your own file
+interval: 300         # seconds between broadcasts
+random: false
+players:
+  min-players: 1
+  count-afk: false
+  send-to-afk: true
+  afk-after: 300
+  afk-placeholder: "%essentials_afk%"
+sound:
+  name: "minecraft:block.note_block.pling"
+disabled-worlds: []
+[/CODE]
+
+[SIZE=5][B]🌍 Languages[/B][/SIZE]
+🇬🇧 English • 🇸🇰 Slovenčina • 🇨🇿 Čeština • 🇪🇸 Español • 🇭🇺 Magyar
+Want another one? Copy [FONT=Courier New]lang/en.yml[/FONT], translate it, set [FONT=Courier New]language: xx[/FONT] and reload. Missing keys automatically fall back to English.
+
+[SIZE=5][B]📦 Requirements[/B][/SIZE]
+[LIST]
+[*][B]Paper 26.2+[/B] [I]or[/I] [B]Velocity 4.3+[/B]
+[*][B]Java 25[/B]
+[*][B]PlaceholderAPI[/B] (required on Paper only)
+[/LIST]
+[I]On Velocity, PlaceholderAPI placeholders and AFK detection are not available (they only exist on Paper).[/I]
+
+[SIZE=5][B]🚀 Installation[/B][/SIZE]
+[B]Velocity (whole network):[/B] put the jar into Velocity's [FONT=Courier New]plugins[/FONT] folder, restart, edit [FONT=Courier New]plugins/wbroadcast/[/FONT] and run [B]/wbc reload[/B]. That's it.
+
+[B]Paper (one server):[/B]
+[LIST=1]
+[*]Install [B]PlaceholderAPI[/B].
+[*]Put [B]WBroadcast-1.1.0.jar[/B] into your [FONT=Courier New]plugins[/FONT] folder.
+[*]Restart the server.
+[*]Edit [FONT=Courier New]plugins/WBroadcast/broadcasts.yml[/FONT] and [FONT=Courier New]config.yml[/FONT].
+[*]Run [B]/wbc reload[/B]. Done!
+[/LIST]
+
+[SIZE=5][B]💬 Support[/B][/SIZE]
+Found a bug or have an idea? Contact me via BuiltByBit conversation or our Discord: [I]discord.gg/yourserver[/I]
+Please do not leave support requests in reviews. I'm happy to help!
+
+=====================================================================
+ VERSION 1.1.0 - UPDATE TEXT (BuiltByBit "Post update")
+=====================================================================
+[B]WBroadcast 1.1.0 - Velocity support[/B]
+[LIST]
+[*][B]The same jar now runs on Velocity[/B] and broadcasts to every server of your network
+[*]New [FONT=Courier New]servers[/FONT] / [FONT=Courier New]exclude-servers[/FONT] per broadcast and [FONT=Courier New]disabled-servers[/FONT]
+[*]New placeholders on Velocity: [FONT=Courier New]{server} {server_online}[/FONT]
+[*][B]/wbc status[/B] shows network info on Velocity
+[*]New example broadcast [FONT=Courier New]network[/FONT]
+[/LIST]
+[I]Paper users: just replace the jar. Your existing files keep working.[/I]
+
+=====================================================================
+ VERSION 1.0.0 - UPDATE / CHANGELOG TEXT
+=====================================================================
+[B]WBroadcast 1.0.0 - Initial release[/B]
+[LIST]
+[*]Automatic and command-only broadcasts (broadcasts.yml)
+[*]Per-broadcast and per-command permissions
+[*]Minimum players with AFK handling (built-in + PlaceholderAPI)
+[*]Gradients, HEX and & colour codes
+[*]PlaceholderAPI support + 10 own placeholders
+[*]5 languages: EN, SK, CS, ES, HU + per-broadcast translations
+[*]Commands: help, reload, list, send, next, status
+[/LIST]

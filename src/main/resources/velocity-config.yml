@@ -1,0 +1,63 @@
+# ==============================================================
+#  WBroadcast - Configuration (VELOCITY / NETWORK)
+#  Announcements for every player on every server of your network.
+# ==============================================================
+#
+#  config.yml          settings (this file)
+#  broadcasts.yml      the broadcasts - automatic or command-only,
+#                      optionally only for some servers
+#  lang/<language>.yml prefix + plugin messages
+#
+#  Apply changes with:  /wbroadcast reload   (alias /wbc)
+#
+#  Install WBroadcast ONLY on Velocity for network-wide broadcasts.
+#  You do not need it (or PlaceholderAPI) on the backend servers.
+#
+#  PERMISSIONS (use a permission plugin on Velocity, e.g. LuckPerms)
+#    wbroadcast.admin       everything below
+#    wbroadcast.reload      /wbroadcast reload
+#    wbroadcast.list        /wbroadcast list
+#    wbroadcast.next        /wbroadcast next
+#    wbroadcast.status      /wbroadcast status
+#    wbroadcast.send.*      /wbroadcast send <id> for every broadcast
+#    wbroadcast.send.<id>   /wbroadcast send <id> for one broadcast
+# ==============================================================
+
+# Language file to use (without .yml).
+# Bundled: en (English), sk (Slovenčina), cs (Čeština), es (Español), hu (Magyar)
+language: en
+
+# Turn automatic broadcasts (mode: auto) on/off.
+enabled: true
+
+# Time between broadcasts, in seconds.
+interval: 300
+
+# Delay before the first broadcast after the proxy starts, in seconds.
+start-delay: 60
+
+# true  = random order (never the same one twice in a row)
+# false = order from broadcasts.yml
+random: false
+
+# Automatic broadcasts run only when at least this many players are
+# online on the whole network. 0 = always.
+min-players: 1
+
+# Also print every broadcast to the proxy console.
+log-to-console: true
+
+# Add an empty line before and after every broadcast.
+empty-lines: true
+
+# Sound played to players (Minecraft 1.19.3+ clients). "" = no sound.
+sound:
+  name: "minecraft:block.note_block.pling"
+  volume: 1.0
+  pitch: 1.0
+
+# Servers (names from velocity.toml) that NEVER receive broadcasts.
+# Per-broadcast filters are in broadcasts.yml (servers / exclude-servers).
+disabled-servers: []
+#  - lobby
+#  - auth

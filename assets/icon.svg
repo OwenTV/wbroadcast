@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFC233"/><stop offset="0.55" stop-color="#FF7A3D"/><stop offset="1" stop-color="#FF4D5E"/>
+    </linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1E2230"/><stop offset="1" stop-color="#11131B"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FF7A3D" stop-opacity="0.35"/><stop offset="1" stop-color="#FF7A3D" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="104" fill="url(#bg)"/>
+  <rect x="16" y="16" width="480" height="480" rx="104" fill="none" stroke="url(#g)" stroke-width="6" opacity="0.55"/>
+  <circle cx="256" cy="256" r="210" fill="url(#glow)"/>
+  <g fill="url(#g)">
+    <!-- megaphone body -->
+    <path d="M112 212 h46 l120 -78 q16 -10 16 8 v228 q0 18 -16 8 l-120 -78 h-46 q-14 0 -14 -14 v-60 q0 -14 14 -14 z"/>
+    <!-- handle -->
+    <path d="M150 300 h40 l18 74 q3 14 -11 14 h-22 q-10 0 -12 -9 z"/>
+  </g>
+  <g fill="none" stroke="url(#g)" stroke-linecap="round" stroke-width="24">
+    <path d="M330 206 q26 50 0 100"/>
+    <path d="M368 170 q44 86 0 172"/>
+    <path d="M406 136 q60 120 0 240"/>
+  </g>
+</svg>
